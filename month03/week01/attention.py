@@ -17,3 +17,15 @@ def cosine(a,b):
 print("바닥 좌표:", lookup("바닥"))
 print(f"바닥-마루: {cosine(lookup('바닥'), lookup('마루')):.3f}")
 print(f"바닥-견적: {cosine(lookup('바닥'), lookup('견적')):.3f}")
+
+SENTENCE = ["카페", "바닥", "마루"]
+vectors = np.array([lookup(w) for w in SENTENCE])
+
+q = lookup("바닥")
+scores = vectors @ q
+wights = scores / scores.sum()
+
+for w, s, a in zip(SENTENCE, scores, wights):
+    print(f"바닥 → {w}: 점수 {s:.2f} / 참고 비율 {a:.2f}")
+
+
