@@ -13,6 +13,7 @@
 | M2·W2 | async 기초 + API 프로젝트 | 현장 날씨 브리핑 |
 | M2·W3 | 수학 압축 ① 벡터·행렬·임베딩 | 수학·ML 설명 노트 |
 | M2·W4 | 수학 압축 ② NumPy·확률·경사하강 | NumPy 실습 + 수학 노트 ② |
+| M3·W1 | 토큰 · 임베딩 · Transformer 개념 | LLM 동작 설명 그림 자료 |
 
 ## 실행 방법 (v4 기준)
 ```
@@ -91,3 +92,8 @@ SDK 없이 `requests`로 직접 요청서를 보내 보는 연습 파일. `month
 - 실행: `python month02/week04/numpy_practice.py`, `python month02/week04/prob_gd.py`
 - 숫자·기록은 모두 연습용입니다.
 
+## LLM 노트 (M3·W1)
+
+- 노트: `month03/week01/llm_notes.md` (그림 4장: 토큰 / 다음 토큰 확률·온도 / 임베딩·어텐션 / 조립도)
+- 실행: `python month03/week01/tokens.py` · `next_token.py` · `attention.py`
+- 확률표·임베딩 표·어텐션 숫자는 연습용이며, API 비용 없이 NumPy로 직접 계산했습니다. 토큰 번호는 tiktoken `o200k_base` 실제 결과입니다.
