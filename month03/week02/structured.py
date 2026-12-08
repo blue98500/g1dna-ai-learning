@@ -12,8 +12,29 @@ for i in range(3):
     r = client.responses.create(model=MODEL, input=f"이 견적 메모를 json으로 정리해줘: {MEMO}")
     print(f"--- {i + 1}번째 ---")
     print(r.output_text)
-    data = json.loads(r.output_text)
-    print("변환 성공:", type(data))
+    #data = json.loads(r.output_text)
+    #print("변환 성공:", type(data))
 
     
+SCHEMA = {
+    "type": "object",
+    "properties": {
+        "trade": {"type": "string"},
+        "area_py": {"type": "number"},
+        "material": {"type": "integer"},
+        "labor": {"type": "integer"},
+        "days": {"type": "integer"},
+    },
+    "required" : ["trade", "area_py", "material", "labor", "days"],
+    "additionalProperties": False,
+}
+
+r = client.responses.create(
+    model=MODEL,
+    input=f"이 견적 메모를 정리해줘: {MEMO}",
+    text={"format": {"type": "json_schema", "name": "estimate", "schema": SCHEMA, "strict": True}},   
+)
+print(r.output_text)
+data = json.loads(r.output_text)
+print("합계:", data["material"] + data["labor"])
 
