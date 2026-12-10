@@ -14,14 +14,15 @@
 | M2·W3 | 수학 압축 ① 벡터·행렬·임베딩 | 수학·ML 설명 노트 |
 | M2·W4 | 수학 압축 ② NumPy·확률·경사하강 | NumPy 실습 + 수학 노트 ② |
 | M3·W1 | 토큰 · 임베딩 · Transformer 개념 | LLM 동작 설명 그림 자료 |
+| M3·W2 | Structured Output · Function Calling | 실습 코드 + AI 101 1편 재료 |
 
 ## 실행 방법 (v4 기준)
-```
-cd month01/week01
+​```
 python -m pip install -r requirements.txt
+cd month01/week01
 python project_manager.py
-```
-처음 한 번은 `.env.example`을 복사해 `.env`를 만들고 OpenAI API 키를 넣는다.
+​```
+처음 한 번은 저장소 맨 위(루트)에서 `.env.example`을 복사해 `.env`를 만들고 OpenAI API 키를 넣는다.
 
 ## AI Project Manager (v4 · M1·W4)
 인테리어 현장 목록을 관리하고, AI가 요약·질문 답변을 해 주는 프로그램.
@@ -59,8 +60,8 @@ python project_manager.py
 SDK 없이 `requests`로 직접 요청서를 보내 보는 연습 파일. `month02/week01/rest_practice.py`
 - GET: GitHub 저장소 정보·최근 커밋 조회 (중첩 JSON 꺼내기)
 - POST: OpenAI에 직접 요청 → 답·토큰·비용 해석
-- 상태 코드(도장)를 먼저 확인하고 나서 내용을 꺼낸다
-- API 키는 `month01/week01/.env`를 그대로 사용한다 (금고는 하나)
+- 상태 코드(전화 결과)를 먼저 확인하고 나서 내용을 꺼낸다
+- API 키는 저장소 맨 위(루트)의 `.env`를 그대로 사용한다 (금고는 하나)
 
 ## 현장 날씨 브리핑 (M2·W2)
 
@@ -97,3 +98,12 @@ SDK 없이 `requests`로 직접 요청서를 보내 보는 연습 파일. `month
 - 노트: `month03/week01/llm_notes.md` (그림 4장: 토큰 / 다음 토큰 확률·온도 / 임베딩·어텐션 / 조립도)
 - 실행: `python month03/week01/tokens.py` · `next_token.py` · `attention.py`
 - 확률표·임베딩 표·어텐션 숫자는 연습용이며, API 비용 없이 NumPy로 직접 계산했습니다. 토큰 번호는 tiktoken `o200k_base` 실제 결과입니다.
+
+## 양식과 공구 (M3·W2)
+
+- 양식(Structured Output): `month03/week02/structured.py` — 견적 메모를 JSON schema 양식으로 받아 같은 칸으로 정리, 합계·평당 비교표
+- 공구(Function Calling): `month03/week02/tool_call.py` — 단가 조회 공구 설명서 → AI 지시서 → 내 함수 실행 → 결과 돌려주기 → 최종 답
+- 실행: `python month03/week02/structured.py` · `python month03/week02/tool_call.py`
+- API 키는 저장소 맨 위(루트)의 `.env`에서 읽습니다. `.env`는 GitHub에 올리지 않습니다.
+- 복습 코드: `month03/week02/review.py` (대괄호 꺼내기 · json.loads)
+- 견적 메모·단가는 모두 연습용입니다.
