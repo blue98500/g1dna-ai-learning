@@ -1,8 +1,35 @@
 from pathlib import Path
 from openpyxl import load_workbook
+import json
+from openai import OpenAI
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).parent
 XLSL = BASE_DIR / "estimate_sample.xlsx"
+
+load_dotenv()
+client = OpenAI()
+MODEL = "gpt-6.1-terra"
+
+TRADES = ["철거", "목공", "도장", "바닥", "타일", "전기", "설비", "기타"]
+
+SCHEMA = {
+    "type": "object",
+    "properties":{
+        "trade": {"type": "string"},
+        "reason": {"type" : "string"},
+    },
+    "required": ["trade", "reason"],
+    "additionalProperties": False,
+}
+
+def classify(name):
+    r = client.responses.create(
+        model=MODEL,
+        input=f"인테리어 견적 품명을 공종 하나로 분류해줘: {name}",
+        text={"format": {"type": "json_schema", "name": "trade", "schema": SCHEMA, "strict": True }}
+    )
+    return json.loads(r.output_text)
 
 wb = load_workbook(XLSL)
 ws = wb.active
@@ -23,6 +50,9 @@ for line in lines:
         print(f"{line['name']}: 0원 (서비스)")
     else:
         print(f"{line['name']}: {line['qty'] * line['price']:,}원")
+
+print(classify("바닥 에폭시 코팅"))
+print(classify("간판 조명 연결"))
 
 
     
