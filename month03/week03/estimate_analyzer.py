@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).parent
 XLSL = BASE_DIR / "estimate_sample.xlsx"
+CLASSIFIED = BASE_DIR / "classified.json"
 
 load_dotenv()
 client = OpenAI()
@@ -16,7 +17,7 @@ TRADES = ["철거", "목공", "도장", "바닥", "타일", "전기", "설비", 
 SCHEMA = {
     "type": "object",
     "properties":{
-        "trade": {"type": "string"},
+        "trade": {"type": "string", "enum": TRADES},
         "reason": {"type" : "string"},
     },
     "required": ["trade", "reason"],
@@ -51,8 +52,13 @@ for line in lines:
     else:
         print(f"{line['name']}: {line['qty'] * line['price']:,}원")
 
-print(classify("바닥 에폭시 코팅"))
-print(classify("간판 조명 연결"))
+for line in lines:
+    result = classify(line["name"])
+    line["trade"] = result["trade"]
+    line["reason"] = result["reason"]
+    print(f"{line['name']:<20} → {line['trade']}")
 
+with open(CLASSIFIED, "w", encoding="utf-8") as f:
+    json.dump(lines, f, ensure_ascii=False, indent=2)
+print("→ 저장:", CLASSIFIED)
 
-    
