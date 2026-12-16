@@ -44,21 +44,38 @@ def read_lines():
     return lines
 
 lines = read_lines()
+# for line in lines:
+#     if line["price"] is None:
+#         print(f"{line['name']}: 단가 없음 → 확인 필요")
+#     elif line["price"] == 0:
+#         print(f"{line['name']}: 0원 (서비스)")
+#     else:
+#         print(f"{line['name']}: {line['qty'] * line['price']:,}원")
+
+# for line in lines:
+#     result = classify(line["name"])
+#     line["trade"] = result["trade"]
+#     line["reason"] = result["reason"]
+#     print(f"{line['name']:<20} → {line['trade']}")
+
+# with open(CLASSIFIED, "w", encoding="utf-8") as f:
+#     json.dump(lines, f, ensure_ascii=False, indent=2)
+# print("→ 저장:", CLASSIFIED)
+
+with open(CLASSIFIED, "r", encoding="utf-8") as f:
+    lines = json.load(f)
+
+totals = {}
+check = []
+grand = 0
 for line in lines:
     if line["price"] is None:
-        print(f"{line['name']}: 단가 없음 → 확인 필요")
-    elif line["price"] == 0:
-        print(f"{line['name']}: 0원 (서비스)")
-    else:
-        print(f"{line['name']}: {line['qty'] * line['price']:,}원")
+        check.append(line["name"])
+        continue
+    amount = line["qty"] * line["price"]
+    totals[line["trade"]] += amount                    # (내 코드) 칸이 있다고 믿고 바로 더하기
+    grand += amount
 
-for line in lines:
-    result = classify(line["name"])
-    line["trade"] = result["trade"]
-    line["reason"] = result["reason"]
-    print(f"{line['name']:<20} → {line['trade']}")
-
-with open(CLASSIFIED, "w", encoding="utf-8") as f:
-    json.dump(lines, f, ensure_ascii=False, indent=2)
-print("→ 저장:", CLASSIFIED)
-
+print(totals)
+print("합계:", f"{grand:,}원")
+print("확인 필요:", check)
