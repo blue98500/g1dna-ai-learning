@@ -1,0 +1,7 @@
+openai
+openpyxl
+python-dotenv
+requests
+httpx
+numpy
+tiktoken

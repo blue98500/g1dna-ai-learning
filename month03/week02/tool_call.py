@@ -20,7 +20,7 @@ TOOLS = [{
     "strict": True,
 }]
 
-r = client.responses.create(model=MODEL, input="도장 평당 단가 얼마야?", tools=TOOLS)
+r = client.responses.create(model=MODEL, input="에폭시 바닥 평당 단가가 얼마야?", tools=TOOLS)
 
 for item in r.output:
     print(item.type)

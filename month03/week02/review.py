@@ -15,4 +15,4 @@ text = '{"trade": "에폭시", "price": 150000}'   #AI가 보내 주는건 '글�
 data = json.loads(text)
 print(type(text), type(data))
 print(data["price"] + 1000)
-print(text["price"])
+# print(text["price"])

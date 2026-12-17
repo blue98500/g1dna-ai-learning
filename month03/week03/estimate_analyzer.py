@@ -73,9 +73,33 @@ for line in lines:
         check.append(line["name"])
         continue
     amount = line["qty"] * line["price"]
-    totals[line["trade"]] += amount                    # (내 코드) 칸이 있다고 믿고 바로 더하기
+    totals[line["trade"]] = totals.get(line["trade"], 0) + amount
     grand += amount
 
 print(totals)
 print("합계:", f"{grand:,}원")
 print("확인 필요:", check)
+
+ANSWER = {
+    "기존 바닥 데코타일 철거": "철거",
+    "폐기물 반출": "철거",
+    "벽체 각재 덧대기 및 석고보드": "목공",
+    "천장 석고보드 2겹": "목공",
+    "벽·천장 친환경 페인트": "도장",
+    "바닥 에폭시 코팅": "도장",
+    "주방 벽 타일 덧방": "타일",
+    "조명 배선 및 LED 다운라이트": "전기",
+    "콘센트 증설": "전기",
+    "주방 급배수 연장": "설비",
+    "간판 조명 연결": "간판",
+    "준공 청소": "기타",
+}
+
+hit = 0
+for line in lines:
+    mine = ANSWER[line["name"]]
+    if line["trade"] == mine:
+        hit +=1
+    else:
+        print(f"다름:{line['name']} - AI {line['trade']} / 나 {mine} / AI 이유: {line['reason']}")
+print(f"맞힌 수: {hit}/{len(lines)}")
