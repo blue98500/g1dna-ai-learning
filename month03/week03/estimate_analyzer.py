@@ -1,5 +1,5 @@
 from pathlib import Path
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
 import json
 from openai import OpenAI
 from dotenv import load_dotenv
@@ -103,3 +103,26 @@ for line in lines:
     else:
         print(f"다름:{line['name']} - AI {line['trade']} / 나 {mine} / AI 이유: {line['reason']}")
 print(f"맞힌 수: {hit}/{len(lines)}")
+
+print()
+print(f"{'공종':<6}{'금액':>14}{'비율':>8}")
+for trade in TRADES:
+    if trade in totals:
+        amount = totals[trade]
+        print(f"{trade:<6}{amount:>13,}원{amount / grand * 100:>7.1f}%")
+print(f"{'합계':<6}{grand:>13,}원")
+for name in check:
+    print(f"⚠️ 단가 확인 필요: {name}")
+
+wb = Workbook()
+ws = wb.active
+ws.title = "공종별 합계"
+ws.append(["공종", "금액(원)"])
+for trade in TRADES:
+    if trade in totals:
+        ws.append([trade, totals[trade]])
+ws.append(["합계", grand])
+for name in check:
+    ws.append([f"확인 필요: {name}", None])
+wb.save(BASE_DIR / "summary.xlsx")
+print("→ 저장:", BASE_DIR / "summary.xlsx")
