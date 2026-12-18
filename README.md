@@ -107,3 +107,13 @@ SDK 없이 `requests`로 직접 요청서를 보내 보는 연습 파일. `month
 - API 키는 저장소 맨 위(루트)의 `.env`에서 읽습니다. `.env`는 GitHub에 올리지 않습니다.
 - 복습 코드: `month03/week02/review.py` (대괄호 꺼내기 · json.loads)
 - 견적 메모·단가는 모두 연습용입니다.
+
+## 견적 분석기 v1 — 1부: 읽기 · 분류 · 합계 (M3·W3)
+
+- 연습용 견적서 Excel을 읽어(openpyxl) 줄마다 사전으로 바꾼다
+- 단가 빈칸(None)은 0원과 구분해 '확인 필요'로 따로 뺀다
+- AI가 공종 선택 목록(enum) 안에서 공종을 고르고, 결과는 장부(classified.json)에 고정한다
+- 내 기준표로 AI 분류를 검수한다 (12줄 중 11개 일치)
+- 공종별 합계표를 화면과 summary.xlsx로 낸다
+
+실행 순서: `python make_sample.py` → `python estimate_analyzer.py` (month03/week03 폴더에서)
