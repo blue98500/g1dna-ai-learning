@@ -133,3 +133,40 @@ for name in check:
     ws.append([f"확인 필요: {name}", None])
 wb.save(BASE_DIR / "summary.xlsx")
 print("→ 저장:", BASE_DIR / "summary.xlsx")
+
+BASE_PRICE = {
+    "기존 바닥 데코타일 철거": 15000,
+    "폐기물 반출": 350000,
+    "벽체 각재 덧대기 및 석고보드": 80000,
+    "천장 석고보드 2겹": 70000,
+    "벽·천장 친환경 페인트": 28000,
+    "바닥 에폭시 코팅": 95000,
+    "주방 벽 타일 덧방": 120000,
+    "조명 배선 및 LED 다운라이트": 45000,
+    "콘센트 증설": 45000,
+    "간판 조명 연결": 300000,
+    "준공 청소": 200000,
+}
+
+LIMIT = 20
+
+print()
+for line in lines:
+    base = BASE_PRICE[line["name"]]
+    if line["price"] is None:
+        status = "견적 단가 빈칸"
+    elif line["price"] == 0:
+        status = "서비스(0원)"
+    elif base is None:
+        status = "기준 단가 없음"
+    else:
+        diff = (line["price"] - base) / base * 100
+        if diff > LIMIT:
+            status = f"높음 +{diff:.1f}%"
+        elif diff < -LIMIT:
+            status = f"낮음 {diff:.1f}%"
+        else:
+            status = "정상"
+    line["status"] = status
+    print(f"{line['name']:<20} {status}")
+
