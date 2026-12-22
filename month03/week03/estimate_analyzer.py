@@ -12,7 +12,13 @@ load_dotenv()
 client = OpenAI()
 MODEL = "gpt-6.1-terra"
 
-TRADES = ["철거", "목공", "도장", "바닥", "타일", "전기", "설비", "기타"]
+TRADES = ["철거", "목공", "도장", "바닥", "타일", "전기", "설비","간판", "기타"]
+RULES = """우리 회사 공종 기준:
+- 전기: 전원선 배선과 인출까지. 다은 업체 설비에 연결하는 일은 포함하지 않는다.
+- 간판: 간판 제작, 설치, 간판 조명 연결.
+- 도장: 페인트, 에폭시 같은 칠, 코팅.
+- 철거: 기존 마감 철거와 폐기물 반출.
+- 기타: 청소 등 의 공종에 속하지 않은 일."""
 
 SCHEMA = {
     "type": "object",
@@ -27,6 +33,7 @@ SCHEMA = {
 def classify(name):
     r = client.responses.create(
         model=MODEL,
+        instructions=RULES,
         input=f"인테리어 견적 품명을 공종 하나로 분류해줘: {name}",
         text={"format": {"type": "json_schema", "name": "trade", "schema": SCHEMA, "strict": True }}
     )
