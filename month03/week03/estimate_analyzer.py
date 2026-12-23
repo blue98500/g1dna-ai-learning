@@ -152,7 +152,7 @@ LIMIT = 20
 
 print()
 for line in lines:
-    base = BASE_PRICE[line["name"]]
+    base = BASE_PRICE.get(line["name"])
     if line["price"] is None:
         status = "견적 단가 빈칸"
     elif line["price"] == 0:
@@ -169,4 +169,28 @@ for line in lines:
             status = "정상"
     line["status"] = status
     print(f"{line['name']:<20} {status}")
+
+abnormal =[]
+for line in lines:
+    if "높음" in line["status"] or "낮음" in line["status"]:
+        abnormal.append(f"{line['name']} ({line['status']})")
+
+report = {
+    "현장": "연습용 20평 카페",
+    "합계": grand,
+    "공종별": totals,
+    "이상단가": abnormal,
+    "확인필요": check,
+    "기준없음":[],
+    "검수": f"{hit}/{len(lines)}",
+}
+for line in lines:
+    if line["status"] == "기준 단가 없음":
+        report["기준없음"].append(line["name"])
+
+REPORT = BASE_DIR / "report.json"
+with open(REPORT, "w", encoding="utf-8") as f:
+    json.dump(report, f, ensure_ascii=False, indent=2)
+print("→ 보고서:", REPORT)
+print(report["이상단가"][0])
 
