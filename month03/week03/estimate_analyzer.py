@@ -195,7 +195,7 @@ print("→ 보고서:", REPORT)
 print(report["이상단가"][0])
 
 SUMMARY_RULES = """너는 인테리어 현장 소장의 보고서 비서다.
-주어진 JSON의 숫자는 그대로만 쓰고, 새로 계산하거나 반올림하지 않는다.
+주어진 JSON의 숫자는 그대로만 쓰고, 새로 계산하거나 반올림하지 않는다.단, 금액에는 세 자리마다 쉼표를 붙인다.
 건축주에게 보낼 요약을 정확히 3줄로 쓴다: 합계, 이상 단가, 확인이 필요한 항목."""
 
 r = client.responses.create(
@@ -206,3 +206,24 @@ r = client.responses.create(
 summary = r.output_text
 print()
 print(summary)
+
+checks = {
+    "합계": f"{grand:,}",
+    "간판": "간판",
+}
+
+for line in lines:
+    if "높음" in line["status"]:
+        checks[line["name"]] = line["name"]
+
+ok = 0
+for label in checks:
+    if checks[label] in summary:
+        ok += 1
+    else:
+        print(f"요약에 빠짐: {label} → '{checks[label]}'")
+print(f"요약 검수: {ok}/{len(checks)}")
+
+report["요약"] = summary
+with open(REPORT, "w", encoding="utf-8") as f:
+    json.dump(report, f, ensure_ascii=False, indent=2)
