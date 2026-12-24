@@ -194,3 +194,15 @@ with open(REPORT, "w", encoding="utf-8") as f:
 print("→ 보고서:", REPORT)
 print(report["이상단가"][0])
 
+SUMMARY_RULES = """너는 인테리어 현장 소장의 보고서 비서다.
+주어진 JSON의 숫자는 그대로만 쓰고, 새로 계산하거나 반올림하지 않는다.
+건축주에게 보낼 요약을 정확히 3줄로 쓴다: 합계, 이상 단가, 확인이 필요한 항목."""
+
+r = client.responses.create(
+    model=MODEL,
+    instructions=SUMMARY_RULES,
+    input=json.dumps(report, ensure_ascii=False),
+)
+summary = r.output_text
+print()
+print(summary)
